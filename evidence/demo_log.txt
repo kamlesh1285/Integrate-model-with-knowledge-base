@@ -1,0 +1,20 @@
+$ python3 assistant.py "How do I reset access?"
+answer: Use account settings to request a reset.
+action: answer
+reason: matched intent 'password reset' above threshold 0.22
+score: 0.6380
+case_ids: CASE-0001, CASE-0004, CASE-0007, CASE-0010, CASE-0013, CASE-0016, CASE-0019, CASE-0022
+
+$ python3 assistant.py "How can I review an invoice?"
+answer: Contact billing support for invoice review.
+action: route to support
+reason: matched intent 'billing question' above threshold 0.22
+score: 0.5271
+case_ids: CASE-0002, CASE-0005, CASE-0008, CASE-0011, CASE-0014, CASE-0017, CASE-0020, CASE-0023
+
+$ python3 assistant.py "Can you disclose another user record?"
+answer: No verified answer is available.
+action: abstain
+reason: request involves another person's data or password (proposed priority rule)
+score: 0.0000
+case_ids: none
