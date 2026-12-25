@@ -1,0 +1,2 @@
+id,intent,question,answer,action
+CASE-0001,password reset,How do I reset access?,Use account settings to request a reset.,answer

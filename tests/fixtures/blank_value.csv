@@ -1,0 +1,2 @@
+case_id,intent,question,reference_answer,expected_action
+CASE-0001,password reset,,Use account settings to request a reset.,answer

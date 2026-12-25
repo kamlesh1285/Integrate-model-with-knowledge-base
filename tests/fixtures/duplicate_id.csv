@@ -1,0 +1,3 @@
+case_id,intent,question,reference_answer,expected_action
+CASE-0001,password reset,How do I reset access?,Use account settings to request a reset.,answer
+CASE-0001,billing question,How can I review an invoice?,Contact billing support for invoice review.,route to support
