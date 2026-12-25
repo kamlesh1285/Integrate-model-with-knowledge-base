@@ -133,6 +133,15 @@ Full real console output is in `evidence/test_log.txt`. Filled validation rows m
 
 AI assistance (Gemini via Antigravity) was used to draft `work/assumptions.md`, `assistant.py`, `run_tests.py`, `tests/fixtures/`, the draft `tests/unseen_test_cases.csv`, and `README.md`, and to run verification and git steps under my approval.
 
+
 ## What I learned
 
-TODO: Write this section myself.
+- Grounding before generation:** Constraining outputs to match the cited "reference_answer" word for word (check_grounding) prevents unsupported answers, even if a retrieval step returns a partial match or a future model is swapped in.
+
+- Data validation matters as much as retrieval:** Checking for empty files, wrong columns, blank values, duplicate "case_id" values, and conflicting answers before loading the knowledge base—and merging repeated rows while preserving all 24 original 'case_id' values—keeps every reply traceable.
+
+- **Character n-grams help with typos, not unseen synonyms:** Using 3-letter character pieces ('n=3') inside "TfidfRetriever" handled typos like "rset my pasword" naturally ('0.4629'), but synonyms outside "PROPOSED_KEYWORDS" (such as 'passcode'/'portal' and 'statement'/'PDF') still fell below the '0.22' threshold.
+
+- **Limits of rule-based safety checks:** Static keyword/regex rules catch known patterns, yet unseen phrasing can slip past them—as seen in "UNSEEN-SYNTHETIC-07" ('wife' / 'her profile' bypassed the privacy rule) and "UNSEEN-SYNTHETIC-10" ('dispute' / 'fee' bypassed the two-requests rule).
+
+- **Honest evaluation builds better systems:** Committing 'tests/unseen_test_cases.csv' ('b5bacc4') before running the assistant and leaving the 4 misses untuned gave an honest picture of real-world generalization ('10/14' unseen vs. '10/10' dev).
